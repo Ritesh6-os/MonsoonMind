@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MonsoonMind - Waterlogging risk map</title>
+    <link rel="icon" type="image/png" href="img/monsoonmind-favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin: 0 0 1.25rem;
+        }
+
+        .brand-logo {
+            width: 104px;
+            height: 104px;
+            flex: none;
+            border-radius: 50%;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, .35);
+        }
+
+        .brand h1 {
+            margin: 0;
+            line-height: 1.05;
+        }
+
+        .brand-tag {
+            margin: .4rem 0 0;
+            font-size: 1.15rem;
+            opacity: .85;
+        }
+
+        @media (max-width: 560px) {
+            .brand {
+                gap: .9rem;
+            }
+
+            .brand-logo {
+                width: 68px;
+                height: 68px;
+            }
+
+            .brand-tag {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header id="site-nav"></header>
+
+    <main id="main">
+        <section class="intro wrap">
+            <div>
+                <div class="brand">
+                    <img class="brand-logo" src="img/monsoonmind-logo.png" width="104" height="104" alt=""
+                        aria-hidden="true">
+                    <div>
+                        <h1>Monsoon Mind</h1>
+                        <p class="brand-tag">Waterlogging risk and response for Demo City</p>
+                    </div>
+                </div>
+                <p class="lead" id="summary" aria-live="polite">Loading the latest scores…</p>
+                <div class="level-counts" id="level-counts"></div>
+            </div>
+            <p class="notice"><strong>Illustrative only.</strong> Scores come from simulated rainfall data.
+                They are decision support, not official flood warnings.</p>
+        </section>
+
+        <div class="wrap" id="page-message"></div>
+
+        <section class="map-section" aria-label="Risk map and ranked locations">
+            <div class="map-layout">
+                <div class="map-col">
+                    <div class="map-toolbar">
+                        <fieldset class="toggles">
+                            <legend style="position:absolute;left:-999px">Map layers</legend>
+                            <label class="toggle"><input type="checkbox" id="t-reports" checked> Citizen reports</label>
+                            <label class="toggle"><input type="checkbox" id="t-watchlist" checked> Watchlist
+                                locations</label>
+                            <label class="toggle"><input type="checkbox" id="t-hotspots"> Hotspot clusters</label>
+                        </fieldset>
+                        <div class="toolbar-right">
+                            <span class="loaded-at" id="loaded-at"></span>
+                            <button type="button" class="btn btn-small" id="refresh">Refresh</button>
+                        </div>
+                    </div>
+                    <div class="map-wrap">
+                        <div id="map" role="region"
+                            aria-label="Map of Demo City showing waterlogging risk by location. The list beside the map has the same information.">
+                        </div>
+                        <div class="map-status" id="map-status">Loading map…</div>
+                    </div>
+                    <div id="map-note"></div>
+                    <div class="legend" id="legend"></div>
+                </div>
+
+                <aside class="side-col" aria-labelledby="list-title">
+                    <h2 id="list-title">Locations by risk</h2>
+                    <ol class="loc-list" id="loc-list"></ol>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/util.js"></script>
+    <script src="js/mock-api.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/pages/index.js"></script>
+</body>
+
+</html>

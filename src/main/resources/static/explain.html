@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How scores work - MonsoonMind</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <style>
+        .ex-card {
+            border: 1px solid rgba(255, 255, 255, .18);
+            background: rgba(255, 255, 255, .05);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin: 0 0 1.25rem;
+        }
+
+        .ex-card h2 {
+            margin-top: 0;
+        }
+
+        .ex-card p,
+        .ex-card li {
+            line-height: 1.6;
+        }
+
+        .ex-banner {
+            border-left: 4px solid #fbbf24;
+            background: rgba(251, 191, 36, .12);
+            border-radius: 8px;
+            padding: .9rem 1.1rem;
+            margin: 0 0 1.25rem;
+            line-height: 1.6;
+        }
+
+        .ex-formula {
+            font-size: 1.35rem;
+            font-weight: 700;
+            overflow-x: auto;
+            padding: .5rem 0;
+            white-space: nowrap;
+        }
+
+        .ex-scroll {
+            overflow-x: auto;
+        }
+
+        .ex-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .ex-table caption {
+            text-align: left;
+            font-weight: 700;
+            padding-bottom: .5rem;
+        }
+
+        .ex-table th,
+        .ex-table td {
+            text-align: left;
+            padding: .6rem .75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, .15);
+            vertical-align: top;
+        }
+
+        .ex-bar-row {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            margin: .5rem 0;
+        }
+
+        .ex-bar-label {
+            flex: 0 0 11rem;
+            font-weight: 600;
+        }
+
+        .ex-bar-track {
+            flex: 1;
+            background: rgba(255, 255, 255, .1);
+            border-radius: 6px;
+            height: 1.1rem;
+            overflow: hidden;
+        }
+
+        .ex-bar-fill {
+            display: block;
+            height: 100%;
+            background: #5eead4;
+            border-radius: 6px;
+        }
+
+        .ex-bar-val {
+            flex: 0 0 3rem;
+            text-align: right;
+            font-weight: 700;
+        }
+
+        .ex-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin: .5rem 0 1rem;
+            padding: 0;
+            list-style: none;
+        }
+
+        .ex-steps li {
+            border: 1px solid rgba(255, 255, 255, .25);
+            border-radius: 999px;
+            padding: .3rem .9rem;
+            font-weight: 600;
+        }
+
+        .ex-note {
+            font-size: .95rem;
+            opacity: .85;
+        }
+
+        @media (max-width: 600px) {
+            .ex-bar-label {
+                flex-basis: 7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header id="site-nav"></header>
+
+    <main id="main" class="wrap">
+        <div class="page-head">
+            <h1>How scores work</h1>
+            <p>Every location gets a flood-risk score from 0 to 100. Here is where the number comes from, in plain
+                words.</p>
+        </div>
+
+        <div class="ex-banner" role="note">
+            <strong>Please read first:</strong> these scores are illustrative decision support, <strong>not official
+                flood
+                warnings</strong>. The rainfall in this demo is simulated, and there are only about five sample
+            locations in a
+            fictional "Demo City". In a real emergency call <strong>112</strong>.
+        </div>
+
+        <section class="ex-card" aria-labelledby="formula-h">
+            <h2 id="formula-h">The risk score</h2>
+            <p>The score is a weighted mix of five inputs. Each input is a number from 0 to 100.</p>
+            <p class="ex-formula" aria-label="R equals 0.30 P plus 0.25 H plus 0.20 B plus 0.15 D plus 0.10 I">
+                R = 0.30 P + 0.25 H + 0.20 B + 0.15 D + 0.10 I
+            </p>
+
+            <div class="ex-scroll">
+                <table class="ex-table">
+                    <caption>The five inputs</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Letter</th>
+                            <th scope="col">Input</th>
+                            <th scope="col">Weight</th>
+                            <th scope="col">What it means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">P</th>
+                            <td>Rainfall severity</td>
+                            <td>30%</td>
+                            <td>How heavy the rain is. In this demo the rainfall is simulated.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">H</th>
+                            <td>Historical flooding</td>
+                            <td>25%</td>
+                            <td>How often this place has flooded before.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">B</th>
+                            <td>Verified blockage evidence</td>
+                            <td>20%</td>
+                            <td>Recent blocked-drain or flooding reports that an official has <strong>verified</strong>.
+                                Reports nobody has checked yet do not count here.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">D</th>
+                            <td>Drainage maintenance concern</td>
+                            <td>15%</td>
+                            <td>How worrying the state and upkeep of the drains nearby is.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">I</th>
+                            <td>Impact on critical access</td>
+                            <td>10%</td>
+                            <td>How badly flooding here would affect access to important places such as hospitals or
+                                main routes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>How much each input counts</h3>
+            <p class="ex-note">A longer bar means a bigger influence on the score.</p>
+            <div role="list">
+                <div class="ex-bar-row" role="listitem"><span class="ex-bar-label">P Rainfall</span><span
+                        class="ex-bar-track"><span class="ex-bar-fill" style="width:100%"></span></span><span
+                        class="ex-bar-val">30%</span></div>
+                <div class="ex-bar-row" role="listitem"><span class="ex-bar-label">H History</span><span
+                        class="ex-bar-track"><span class="ex-bar-fill" style="width:83%"></span></span><span
+                        class="ex-bar-val">25%</span></div>
+                <div class="ex-bar-row" role="listitem"><span class="ex-bar-label">B Blockages</span><span
+                        class="ex-bar-track"><span class="ex-bar-fill" style="width:67%"></span></span><span
+                        class="ex-bar-val">20%</span></div>
+                <div class="ex-bar-row" role="listitem"><span class="ex-bar-label">D Drainage</span><span
+                        class="ex-bar-track"><span class="ex-bar-fill" style="width:50%"></span></span><span
+                        class="ex-bar-val">15%</span></div>
+                <div class="ex-bar-row" role="listitem"><span class="ex-bar-label">I Access</span><span
+                        class="ex-bar-track"><span class="ex-bar-fill" style="width:33%"></span></span><span
+                        class="ex-bar-val">10%</span></div>
+            </div>
+        </section>
+
+        <section class="ex-card" aria-labelledby="levels-h">
+            <h2 id="levels-h">Risk levels</h2>
+            <p>The final number is turned into one of four levels. Each level has a symbol and a word, so you never have
+                to rely on colour alone.</p>
+            <div class="ex-scroll">
+                <table class="ex-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Level</th>
+                            <th scope="col">Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">&#9679; Low</th>
+                            <td>below 30</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">&#9650; Moderate</th>
+                            <td>30 to below 55</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">&#9670; High</th>
+                            <td>55 to below 75</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">&#9632; Critical</th>
+                            <td>75 and above</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="ex-card" aria-labelledby="missing-h">
+            <h2 id="missing-h">What if some data is missing?</h2>
+            <p>Missing or out-of-date inputs are <strong>flagged and left out</strong>. They are never quietly treated
+                as zero,
+                because that would make a place look safer than we know it is. The remaining weights are scaled up so
+                they
+                still add to 100%.</p>
+            <p><strong>Example with made-up numbers</strong> (not a real location): P = 90, H = 80, B = 70, D = 60, I =
+                75.</p>
+            <ul>
+                <li>With all five inputs: 0.30&times;90 + 0.25&times;80 + 0.20&times;70 + 0.15&times;60 + 0.10&times;75
+                    = <strong>77.5, Critical</strong>.</li>
+                <li>If B is missing, the other four add up to 63.5 using 80% of the weight. Scaling that back up gives
+                    63.5 &divide; 0.80 = <strong>79.4, Critical</strong>, and the page flags that B was left out.</li>
+                <li>If B were wrongly treated as zero, the score would fall to 63.5 (High). That is why missing data is
+                    excluded instead.</li>
+            </ul>
+        </section>
+
+        <section class="ex-card" aria-labelledby="loop-h">
+            <h2 id="loop-h">How a report fits in</h2>
+            <ol class="ex-steps" aria-label="The five steps">
+                <li>1 Report</li>
+                <li>2 Prioritise</li>
+                <li>3 Respond</li>
+                <li>4 Repair</li>
+                <li>5 Evaluate</li>
+            </ol>
+            <ul>
+                <li>Citizens report a problem with a map pin, a photo and an optional depth estimate.</li>
+                <li>Reports of the same problem close together in time (within 30 minutes) and place (within 150 metres)
+                    are grouped, so one flood is not counted many times.</li>
+                <li>An official checks each report and verifies or rejects it. Only verified reports feed input B.</li>
+                <li>High scores create work orders, which are sorted by priority for the response teams.</li>
+                <li>After the repair, the result is checked to see whether the fix worked.</li>
+            </ul>
+        </section>
+
+        <section class="ex-card" aria-labelledby="ai-h">
+            <h2 id="ai-h">The photo assessment (AI draft)</h2>
+            <p>When a report has a photo, an AI describes what it can see: the rough water depth, whether the road looks
+                passable, whether a drain looks blocked and whether there is debris. A plain formula (not the AI) turns
+                these observations into a provisional photo severity from 0 to 100:</p>
+            <ul>
+                <li>Water depth: 50% of the photo score (60 cm or more counts as 100)</li>
+                <li>Road passability: 25%</li>
+                <li>Drain blocked: 15%</li>
+                <li>Debris: 10%</li>
+            </ul>
+            <p>Anything the AI cannot tell from the photo is left out and the rest is re-balanced, as with the main
+                score.</p>
+            <ul>
+                <li>The AI's depth is used only when it is fairly confident <em>and</em> it can see an object for scale,
+                    such as a car wheel or a kerb. Otherwise the reporter's own depth is used, and if there is none,
+                    depth is left out.</li>
+                <li>A depth from a photo is a <strong>rough visual estimate</strong> and can be wrong.</li>
+                <li>This photo score is a draft for officials. At the moment it does <strong>not</strong> change the
+                    official location score.</li>
+                <li>Engineers must validate everything before any action.</li>
+            </ul>
+        </section>
+
+        <section class="ex-card" aria-labelledby="privacy-h">
+            <h2 id="privacy-h">Your photos</h2>
+            <p>Photos are stored without GPS or camera details (EXIF). To get the AI assessment, the photo and the typed
+                details are sent to an outside AI service. Free AI services may use what they receive, so please avoid
+                faces and number plates in photos.</p>
+        </section>
+
+        <p><a class="btn btn-primary" href="index.html">Back to the map</a></p>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/util.js"></script>
+    <script src="js/mock-api.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/nav.js"></script>
+</body>
+
+</html>

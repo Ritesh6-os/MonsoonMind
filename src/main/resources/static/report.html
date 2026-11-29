@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report waterlogging - MonsoonMind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/ai.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-nav"></header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <h1>Report waterlogging</h1>
+      <p>Click the map where the water is, or choose a location from the list. Drag the pin to adjust it.</p>
+    </div>
+    <div id="page-message"></div>
+
+    <div class="report-layout">
+      <section aria-labelledby="map-title">
+        <h2 id="map-title" class="visually-hidden">Pick the spot on the map</h2>
+        <div class="picker-map" id="picker-map" role="region"
+          aria-label="Map. Click to drop a pin where the water is. You can also choose a location from the list."></div>
+        <div id="map-note"></div>
+        <p class="pick-info" id="pick-info" aria-live="polite">
+          No spot picked yet. Click the map, use the GPS button, or choose a location from the list.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Report details</h2>
+        <div id="form-message" aria-live="polite"></div>
+
+        <form id="report-form" novalidate>
+          <div class="field">
+            <label for="location">Nearest monitored location</label>
+            <select id="location" name="location" required>
+              <option value="">Choose a location</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-small" id="gps">Use my GPS location</button>
+          </div>
+
+          <div class="field" style="margin-top:1rem">
+            <label for="type">What is the problem?</label>
+            <select id="type" name="type">
+              <option value="FLOODING">Flooding on the road</option>
+              <option value="STANDING_WATER">Standing water (not draining)</option>
+              <option value="BLOCKAGE">Blocked drain</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="depth">Water depth estimate in cm (optional)</label>
+            <input type="number" id="depth" name="depth" min="0" max="300" step="1" inputmode="numeric"
+              aria-describedby="depth-hint">
+            <p class="hint" id="depth-hint">For scale: about 10 cm reaches the ankle, about 45 cm the knee. If you leave
+              this empty, the AI will try to estimate it from your photo.</p>
+          </div>
+
+          <div class="field">
+            <label for="description">Description (optional)</label>
+            <textarea id="description" name="description" maxlength="500"></textarea>
+            <p class="counter" id="counter" aria-hidden="true">0 / 500</p>
+          </div>
+
+          <div class="field">
+            <label for="photo">Photo (optional)</label>
+            <input type="file" id="photo" name="photo" accept="image/jpeg,image/png" aria-describedby="photo-hint">
+            <p class="hint" id="photo-hint">JPG or PNG, up to 3 MB. Please avoid faces and number plates. For a better
+              depth estimate, include something for scale, such as a car wheel, kerb or someone's legs.</p>
+            <p class="alert alert-error" id="photo-error" role="alert" hidden></p>
+            <div class="preview" id="preview"></div>
+          </div>
+
+          <p class="notice-box">After you submit, your photo (with hidden location data removed) and the details you
+            typed,
+            such as the problem type and description, are sent to Google's Gemini service. It returns a rough depth
+            estimate,
+            a provisional severity score and a draft situation report. Please do not put personal details in the
+            description.
+            These AI results are rough guesses, not official flood warnings, and an official checks every report.</p>
+
+          <button type="submit" class="btn btn-primary" id="submit">Submit report</button>
+        </form>
+
+        <div id="result" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/ai-panel.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/pages/report.js"></script>
+</body>
+
+</html>

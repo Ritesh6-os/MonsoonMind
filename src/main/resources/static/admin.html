@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Officials - MonsoonMind</title>
+    <link rel="icon" type="image/png" href="img/monsoonmind-favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/ai.css">
+    <style>
+        .adm-banner {
+            border-left: 4px solid #fbbf24;
+            background: rgba(251, 191, 36, .12);
+            border-radius: 8px;
+            padding: .8rem 1.1rem;
+            margin: 0 0 1.25rem;
+            line-height: 1.6;
+        }
+
+        .adm-section {
+            margin: 0 0 2.5rem;
+        }
+
+        .adm-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 0 0 1rem;
+        }
+
+        .adm-status {
+            min-height: 1.5rem;
+            font-weight: 600;
+            margin: 0 0 1rem;
+        }
+
+        .admin-photo {
+            display: block;
+            max-width: 100%;
+            width: 360px;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: .5rem 0 .75rem;
+            border: 1px solid rgba(255, 255, 255, .2);
+        }
+
+        .adm-help {
+            font-size: .95rem;
+            opacity: .85;
+            margin: .25rem 0 .75rem;
+        }
+
+        .wo-status {
+            display: inline-block;
+            padding: .2rem .75rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .4);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .wo-IN_PROGRESS {
+            border-color: #fbbf24;
+        }
+
+        .wo-DONE {
+            border-color: #5eead4;
+        }
+
+        .adm-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header id="site-nav"></header>
+
+    <main id="main" class="wrap">
+        <div class="page-head">
+            <h1>Officials: review and resolve</h1>
+            <p>Check new reports, then follow each repair from start to done.</p>
+        </div>
+
+        <div class="adm-banner" role="note">
+            Scores and AI assessments are <strong>decision support only</strong>. Engineers must validate everything
+            before any action is taken.
+        </div>
+
+        <div class="adm-toolbar">
+            <button type="button" class="btn btn-small" id="refresh">Refresh</button>
+            <span id="loaded-at" class="muted"></span>
+        </div>
+
+        <div id="page-message"></div>
+        <p class="adm-status" id="action-status" aria-live="polite"></p>
+
+        <section class="adm-section" aria-labelledby="pending-h">
+            <h2 id="pending-h">Reports waiting for review (<span id="pending-count">0</span>)</h2>
+            <p class="adm-help">Oldest first. Verify a report once you are satisfied it is genuine: verified reports
+                count
+                as evidence in the risk score. Reject a report that is wrong or a duplicate.</p>
+            <ul class="adm-list" id="pending-list"></ul>
+        </section>
+
+        <section class="adm-section" aria-labelledby="orders-h">
+            <h2 id="orders-h">Work orders</h2>
+            <h3>Active (<span id="active-count">0</span>), highest priority first</h3>
+            <ul class="adm-list" id="active-list"></ul>
+            <h3>Completed (<span id="done-count">0</span>)</h3>
+            <ul class="adm-list" id="done-list"></ul>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/util.js"></script>
+    <script src="js/ai-panel.js"></script>
+    <script src="js/mock-api.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/pages/admin.js"></script>
+</body>
+
+</html>

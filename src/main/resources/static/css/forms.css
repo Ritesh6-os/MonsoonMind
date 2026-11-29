@@ -1,0 +1,97 @@
+.auth-card {
+    max-width: 30rem;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.auth-card h1 {
+    margin: 0 0 .25rem;
+    font-size: 1.8rem;
+    letter-spacing: -.01em;
+}
+
+.auth-sub {
+    margin: 0 0 1rem;
+    color: var(--muted);
+}
+
+.field {
+    margin-bottom: 1rem;
+}
+
+.field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .25rem;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"] {
+    width: 100%;
+    padding: .55rem .75rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+}
+
+.field input[aria-invalid="true"] {
+    border-color: #b91c1c;
+    border-width: 2px;
+}
+
+.hint {
+    margin: .25rem 0 0;
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+.show-pw {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-bottom: 1rem;
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+.auth-card .btn-primary {
+    width: 100%;
+    padding: .65rem 1rem;
+    font-weight: 600;
+}
+
+.auth-alt {
+    margin: 1rem 0 0;
+    text-align: center;
+    font-size: .95rem;
+}
+
+.demo-box {
+    margin-top: 1.25rem;
+    padding: .75rem 1rem;
+    background: var(--surface-2);
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+.demo-box strong {
+    color: var(--ink);
+}
+
+.demo-box ul {
+    margin: .4rem 0 0;
+    padding-left: 1.1rem;
+}
+
+.demo-box code {
+    font-family: Consolas, monospace;
+    color: var(--ink);
+}
